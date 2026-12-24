@@ -1,40 +1,50 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="cobalt">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><title>Explore Canadian emergency department closure hours · CoolCode</title>
+<link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><strong>{{TITLE}}</strong><a href="#notes">Method ↓</a></header>
+<main>
+<section class="intro">
+<div><h1>When did the ER close?</h1><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+<aside><b>Historical records only</b><br>Service can change at short notice. For current information, check the health authority.<div><a href="https://www.nshealth.ca/emergency-care">Nova Scotia</a> · <a href="https://www.saskhealthauthority.ca/news-events/service-disruptions">Saskatchewan</a> · <a href="https://www.interiorhealth.ca/about-ih/media-centre-and-alerts">Interior Health</a></div></aside>
+</section>
+<p id="loading" role="status">Loading the closure archive…</p>
+<noscript>Enable JavaScript to compare records or use the source links below.</noscript>
+<div id="app" hidden>
+<nav aria-label="Dataset"><button id="ns">Nova Scotia<small>Reported hours</small></button><button id="sk">Saskatchewan<small>Notice editions</small></button><button id="bc">B.C. Interior<small>Release archive</small></button></nav>
+<div class="board">
+<div class="controls">
+<label><span id="siteTitle">Facility</span><select id="site"></select></label>
+<label id="yearControl"><span id="yearTitle">Fiscal year</span><select id="year"></select></label>
+<label id="metricControl">Closure type<select id="metric"><option value="total">All closures</option><option value="temporary">Temporary</option><option value="scheduled">Scheduled</option></select></label>
+<label id="editionControl">Archive capture · UTC<select id="edition"></select></label>
+</div>
+<div id="readout" role="status"></div>
+<div id="annual">
+<div class="split"><section><div class="cap">Facility history · hours</div><h2 id="siteName"></h2>
+<div class="legend"><span>Temporary</span><span>Scheduled</span></div><div id="trend"></div>
+<p class="note" id="hoursNote"></p></section>
+<section><div id="rankBy" class="cap"></div><h2>Compare facilities</h2><input type="search" id="search" placeholder="Find a hospital or zone" aria-label="Find a hospital or zone"><div id="ranking"></div></section></div>
+</div>
+<div id="disruptions" hidden>
+<p id="meaning"></p>
+<div id="ledger"></div>
+<div id="pager"><button id="prev">← Previous page</button><span id="pages"></span><button id="next">Next page →</button></div>
+</div>
+<div class="bottom"><div id="stamp"></div><div><button id="share">Copy link</button> <button id="save">Save CSV ↓</button></div></div>
+</div>
+</div>
+<section id="notes"><h2>How to read these records</h2>
+<div class="notes"><div><h3>Reported hours</h3><p>The <a href="https://data.novascotia.ca/d/75nx-yut7">Nova Scotia closure file</a> lists temporary and scheduled hours by fiscal year. Scheduled hours can reflect regular limits on opening hours. Select a year or hospital in either chart. All bars in the history chart use the same scale for that facility.</p>
+<p>The catalogue mentions the third quarter of 2024–25. The December 2026 download ends in 2023–24. Missing years are never filled with zeros. Contains information licensed under the <a href="https://novascotia.ca/opendata/licence.asp">Open Government Licence – Nova Scotia</a>.</p></div>
+<div><h3>Announced disruptions</h3><p><a href="https://www.saskhealthauthority.ca/news-events/service-disruptions">Saskatchewan Health Authority</a> reports temporary disruptions twice daily. Each saved list is a separate snapshot. An open-ended schedule has no fixed duration. Links can change when the authority updates a notice.</p><p>The <a href="https://www.interiorhealth.ca/media/archive">Interior Health archive</a> contains selected B.C. releases since 2025. Filter by publication month. We retain updates, use the last version of a release in the chosen capture and set aside intervals near a possible reopening. Missing notices and later changes can affect totals.</p></div>
+<div><h3>What counts as an hour?</h3><p>We count only clear start and end times, merging overlaps at each facility. These are announced hours on the local clock. A daylight saving change can alter elapsed time. Overnight means 10 pm through 6 am. Weekend means Saturday and Sunday. Those categories can overlap.</p><p>These estimates cannot tell you how long a facility was actually closed. Avoid comparing notice hours with Nova Scotia’s annual figures. CSV includes the selected facility history or filtered announcements.</p></div></div>
+<p>Filters stay in this browser and in the link fragment. No health information is requested. <a href="./data/archive.json">All saved editions</a> · <a href="./data/status.json">Refresh log</a></p></section>
+<!-- common-use-links -->
+</main><footer><a href="{{SOURCE_URL}}">Source code</a>{{ISSUE_LINK}}</footer>
+</body></html>

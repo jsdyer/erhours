@@ -1,16 +1,25 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "erhours",
+  "title": "ER Hours",
+  "description": "Compare emergency department closure hours across Nova Scotia and explore archived service notices from Saskatchewan and B.C.’s Interior.",
+  "category": "explorers",
+  "tags": [
+    "emergency department",
+    "ER closures",
+    "Nova Scotia",
+    "Saskatchewan",
+    "Interior Health",
+    "hospitals",
+    "temporary closures",
+    "scheduled hours"
+  ],
+  "icon": "activity",
+  "url": "/erhours/",
+  "source": "https://github.com/jsdyer/erhours",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Nova Scotia posts annual closure hours. Saskatchewan Health Authority and B.C. Interior Health notices show announced disruptions and may change."
   }
 }
